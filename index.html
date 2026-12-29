@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://cdn.modrinth.com https://*.forgecdn.net; connect-src https://api.modrinth.com https://piston-meta.mojang.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KrenexMC</title>
+    <link rel="stylesheet" href="launcher.css">
+    <script defer src="launcher.js"></script>
+</head>
+<body>
+    <!-- Small interface glyphs share the same stroke and 24-unit grid. -->
+    <svg class="glyphs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <path id="home" d="M2 11 12 3 22 11M5 9V20H10V15H14V20H19V9"/>
+            <path id="box" d="M3 7 12 2 21 7V17L12 22 3 17ZM3 7 12 12 21 7M12 12V22M8 4.2 17 9"/>
+            <path id="puzzle" d="M3 4H9V3a3 3 0 0 1 6 0V4H20V9H19a3 3 0 0 0 0 6H20V20H15V19a3 3 0 0 0-6 0V20H3V15H4a3 3 0 0 0 0-6H3Z"/>
+            <path id="server" d="M3 4H21V10H3ZM3 14H21V20H3ZM6 7H8M6 17H8"/>
+            <path id="stars" d="M10 3 12 10 19 12 12 14 10 21 8 14 1 12 8 10ZM19 2V8M16 5H22"/>
+            <path id="gear" d="M4 6H8M12 6H20M4 12H13M17 12H20M4 18H7M11 18H20M8 4H12V8H8ZM13 10H17V14H13ZM7 16H11V20H7Z"/>
+            <path id="image" d="M3 4H21V20H3ZM3 17 9 11 13 15 16 12 21 17M15 8H17"/>
+            <path id="globe" d="M12 2a10 10 0 1 0 .01 0ZM12 2C6 8 6 16 12 22 18 16 18 8 12 2M2 12H22"/>
+            <path id="expand" d="M4 9V4H9M15 4H20V9M4 15V20H9M15 20H20V15"/>
+            <path id="plus" d="M12 3V21M3 12H21"/>
+            <path id="chevron" d="M8 5 15 12 8 19"/>
+            <path id="down" d="M5 9 12 16 19 9"/>
+            <path id="play" d="M5 3 21 12 5 21Z"/>
+            <path id="close" d="M5 5 19 19M19 5 5 19"/>
+            <path id="trash" d="M3 7H21M9 7V3H15V7M6 7 7 21H17L18 7M10 11V17M14 11V17"/>
+            <path id="folder" d="M2 5H10L13 8H22V20H2ZM2 11H22"/>
+            <path id="check" d="M3 12 9 18 21 5"/>
+            <path id="download" d="M12 3V16M6 10 12 16 18 10M3 16V21H21V16"/>
+            <path id="wrench" d="M3 18 12 9V5L15 2H19L15 6 18 9 22 5V9L19 12H15L6 21Z"/>
+            <path id="gauge" d="M2 17A10 10 0 1 1 22 17L21 19H3ZM11 15 17 8M6 10 7 11M12 6V7"/>
+            <path id="edit" d="M3 21 4 16 17 3 21 7 8 20ZM14 6 18 10"/>
+            <path id="out" d="M9 4H4V20H20V15M13 3H21V11M21 3 11 13"/>
+            <path id="user" d="M12 3a4 4 0 1 0 .01 0ZM4 21V18Q4 14 12 14T20 18V21"/>
+        </defs>
+    </svg>
+    <aside class="sidebar">
+        <button class="brand" data-tab="6" aria-label="KrenexMC">
+            <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 3H9V14L20 3H30L17 16L30 29H20L9 18V29H2Z"/><path fill="#36da9c" d="M23 16L27 12L31 16L27 20Z"/></svg>
+            <span>Krenex<span>MC</span></span>
+        </button>
+        <nav class="navigation">
+            <button class="nav-btn active" data-tab="6" data-icon="home" data-i18n="nav_home"></button>
+            <button class="nav-btn" data-tab="0" data-icon="box" data-i18n="nav_builds"></button>
+            <button class="nav-btn" data-tab="2" data-icon="puzzle" data-i18n="nav_mods"></button>
+            <button class="nav-btn" data-tab="3" data-icon="server" data-i18n="nav_servers"></button>
+            <button class="nav-btn" data-tab="4" data-api="ask_ai" data-icon="stars" hidden>Krenex AI</button>
+        </nav>
+        <div class="sidebar-bottom">
+            <button class="nav-btn" data-api="open_discord" data-icon="out" id="discord" hidden>Discord</button>
+            <button class="nav-btn" data-tab="7" data-icon="image" data-i18n="appearance"></button>
+            <button class="nav-btn" data-tab="5" data-icon="gear" data-i18n="nav_settings"></button>
+            <button class="profile" data-tab="1" id="profile">
+                <svg class="avatar" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#392273" d="M1 6H3V3H6V5H10V3H13V6H15V14H1Z"/><path fill="#9379ff" d="M2 6H14V12H2ZM4 3H5V6H4ZM11 3H12V6H11Z"/><path fill="#162039" d="M3 7H13V11H3Z"/><path fill="#76ffcd" d="M5 8H7V10H5ZM9 8H11V10H9Z"/></svg>
+                <span class="profile-copy"><b id="profile-name"></b><small id="profile-desc"></small></span>
+                <svg class="icon" viewBox="0 0 24 24"><use href="#chevron"/></svg>
+            </button>
+        </div>
+    </aside>
+    <main>
+        <div id="bg-layer"></div>
+        <div class="tools">
+            <button id="lang" class="glass" data-icon="globe" data-label="language" aria-haspopup="true" aria-expanded="false">
+                <b id="lang-text">RU</b><svg class="icon" viewBox="0 0 24 24"><use href="#down"/></svg>
+            </button>
+            <div class="menu" id="language-menu" hidden>
+                <button id="lang-ru" lang="ru">Русский</button>
+                <button id="lang-en" lang="en">English</button>
+            </div>
+            <button id="fullscreen" class="glass" data-icon="expand" data-label="fullscreen"></button>
+        </div>
+        <section id="tab-6" class="content hero active">
+            <div class="start">
+                <h1 class="game-title">KrenexMC<span data-i18n="game_caption">для Minecraft Java Edition</span></h1>
+                <div class="actions">
+                    <button class="glass selector" id="quick-select" aria-haspopup="true" aria-expanded="false">
+                        <span class="cube" aria-hidden="true"><i></i></span>
+                        <span class="profile-copy"><b id="selected-name">Vanilla</b><small id="selected-detail"></small></span>
+                        <svg class="icon" viewBox="0 0 24 24"><use href="#down"/></svg>
+                    </button>
+                    <div class="menu" id="quick-menu" hidden></div>
+                    <button class="primary" id="quick-action"></button>
+                </div>
+                <p class="independence" data-i18n="independent">KrenexMC — неофициальный проект Krenex Team для Minecraft. Он не связан с Mojang или Microsoft и не одобрен ими.</p>
+            </div>
+            <div class="gallery">
+                <button class="glass reverse" id="prev" data-icon="chevron" data-label="prev"></button>
+                <div id="dots"></div>
+                <button class="glass" id="next" data-icon="chevron" data-label="next"></button>
+            </div>
+        </section>
+
+        <section id="tab-0" class="content page">
+            <h1 data-i18n="nav_builds"></h1>
+            <div class="toolbar row">
+                <button class="primary" id="new-build" data-icon="plus" data-i18n="btn_create"></button>
+                <button class="fps-button" id="fps-build" data-api="preview_fps" data-icon="gauge" data-i18n="fps" hidden></button>
+            </div>
+            <div class="list" id="builds-list"></div>
+            <p class="note" data-local data-i18n="config_note"></p>
+        </section>
+
+        <section id="tab-1" class="content page">
+            <h1 data-i18n="nav_account"></h1>
+            <div class="list" id="accounts-list"></div>
+            <form class="card" id="login-form">
+                <h2 data-i18n="add_account"></h2>
+                <div class="row">
+                    <select id="auth-method" data-label="auth">
+                        <option value="offline" data-i18n="login_offline"></option>
+                        <option value="elyby" data-api="start_elyby_login" hidden>Ely.by</option>
+                    </select>
+                    <input id="nickname" data-i18n-ph="nickname_ph" maxlength="16" required autocomplete="off">
+                    <button class="primary" id="account-submit" data-i18n="btn_login"></button>
+                </div>
+                <fieldset id="ely-fields" disabled hidden>
+                    <label for="ely-login" data-i18n="ely_user"></label>
+                    <input id="ely-login" required maxlength="254" autocomplete="username">
+                    <label for="ely-password" data-i18n="password"></label>
+                    <input id="ely-password" type="password" required autocomplete="off">
+                    <label for="ely-totp" data-i18n="totp"></label>
+                    <input id="ely-totp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code">
+                    <button class="primary" data-i18n="login_ely"></button>
+                </fieldset>
+                <p class="note" data-local data-i18n="local_account"></p>
+            </form>
+            <button id="skins" data-api="open_skin_editor" data-icon="out" data-i18n="skins" hidden></button>
+        </section>
+
+        <section id="tab-2" class="content page">
+            <h1 data-i18n="nav_mods"></h1>
+            <form class="card" id="mod-form">
+                <div class="row">
+                    <select id="mod-profile" data-label="download_to"></select>
+                    <select id="mod-source" data-label="source">
+                        <option value="modrinth">Modrinth</option>
+                        <option value="curseforge" hidden>CurseForge</option>
+                    </select>
+                    <select id="mod-loader" data-label="loader">
+                        <option value="fabric">Fabric</option>
+                        <option value="forge">Forge</option>
+                        <option value="neoforge">NeoForge</option>
+                        <option value="quilt">Quilt</option>
+                    </select>
+                </div>
+                <div class="row">
+                    <input type="search" id="mod-search" data-i18n-ph="search_mods">
+                    <button class="primary" data-i18n="btn_search"></button>
+                </div>
+                <div class="row" id="mod-tools" hidden>
+                    <button class="fps-button" type="button" id="fps-mods" data-api="preview_fps" data-icon="gauge" data-i18n="fps" hidden></button>
+                    <button type="button" id="open-mods" data-api="open_profile_mods" data-icon="folder" data-i18n="btn_open_mods"></button>
+                    <button type="button" id="installed-mods" data-api="list_profile_mods" data-i18n="btn_installed"></button>
+                </div>
+            </form>
+            <div class="list" id="mods-list" aria-live="polite"></div>
+        </section>
+
+        <section id="tab-3" class="content page">
+            <h1 data-i18n="nav_servers"></h1>
+            <form id="server-form" class="card">
+                <div class="row">
+                    <input id="server-name" data-i18n-ph="server_name_ph" required maxlength="70">
+                    <input id="server-ip" data-i18n-ph="server_ip_ph" required maxlength="255">
+                    <button class="primary" data-icon="plus" data-i18n="btn_add"></button>
+                </div>
+            </form>
+            <div class="list" id="servers-list"></div>
+        </section>
+
+        <section id="tab-4" class="content page">
+            <h1>Krenex AI</h1>
+            <form class="card" id="chat-form">
+                <div id="chat-box" role="log"><p data-i18n="ai_hello"></p></div>
+                <div class="row">
+                    <input id="ai-input" data-i18n-ph="ai_ph" autocomplete="off" required>
+                    <button class="primary" data-i18n="btn_send"></button>
+                </div>
+            </form>
+        </section>
+
+        <section id="tab-5" class="content page">
+            <h1 data-i18n="nav_settings"></h1>
+            <form class="card" id="settings-form">
+                <label for="setting-lang" data-i18n="language"></label>
+                <select id="setting-lang"><option value="ru">Русский</option><option value="en">English</option></select>
+                <label for="ram" data-i18n="ram"></label>
+                <input type="number" id="ram" value="4096" min="512" max="1048576" required>
+                <div data-api="select_folder" hidden>
+                    <label for="mc-path" data-i18n="mc_path"></label>
+                    <div class="row">
+                        <input id="mc-path" readonly>
+                        <button type="button" id="browse" data-icon="folder" data-i18n="btn_browse"></button>
+                    </div>
+                </div>
+                <div data-api="ask_ai" hidden>
+                    <label for="api-key" data-i18n="api_key"></label>
+                    <input type="password" id="api-key" autocomplete="off" placeholder="sk-…">
+                </div>
+                <div class="row">
+                    <button class="primary" data-i18n="btn_save"></button>
+                    <button type="button" id="shortcut" data-api="create_shortcut" data-i18n="btn_shortcut" hidden></button>
+                    <button type="button" id="game-folder" data-api="open_game_folder" data-i18n="btn_open_folder" hidden></button>
+                    <button type="button" id="logs" data-api="open_logs" data-i18n="logs" hidden></button>
+                </div>
+            </form>
+            <div class="card" data-api="check_updates" id="update-card" hidden>
+                <h2 data-i18n="updates"></h2>
+                <label for="update-repo" data-i18n="update_repo"></label>
+                <div class="row">
+                    <input type="text" id="update-repo" data-i18n-ph="update_repo_hint" autocomplete="off" maxlength="165" spellcheck="false">
+                    <button type="button" id="update-save" data-i18n="btn_save"></button>
+                </div>
+                <p class="note" id="update-status" role="status"></p>
+                <div class="row">
+                    <button type="button" id="check-updates" data-i18n="check_updates"></button>
+                    <button type="button" id="update-file" data-i18n="update_file" hidden></button>
+                    <input type="file" id="update-json" accept=".json,application/json" hidden>
+                    <button type="button" class="primary" id="update-open" data-i18n="update_open" hidden></button>
+                </div>
+            </div>
+            <div class="card" data-api="install_java" hidden>
+                <h2>Java</h2>
+                <div class="row">
+                    <select id="java-profile" data-label="nav_builds"></select>
+                    <button id="java" data-i18n="btn_java"></button>
+                </div>
+                <p class="note" data-i18n="java_hint"></p>
+            </div>
+            <p class="note">KrenexMC 1.0 · <span data-i18n="release"></span> · Krenex Team · MIT</p>
+            <p class="note" data-i18n="independent">KrenexMC — неофициальный проект Krenex Team для Minecraft. Он не связан с Mojang или Microsoft и не одобрен ими.</p>
+        </section>
+
+        <section id="tab-7" class="content page">
+            <h1 data-i18n="appearance"></h1>
+            <div class="wallpapers" id="wallpapers"></div>
+            <button id="custom-bg" data-icon="image" data-i18n="choose_bg"></button>
+            <input id="bg-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </section>
+    </main>
+    <dialog id="build-dialog">
+        <form id="build-form">
+            <h2 data-i18n="create_build" id="form-title"></h2>
+            <button type="button" class="exit" data-icon="close" data-label="cancel"></button>
+            <label for="build-name" data-i18n="build_name_ph"></label>
+            <input id="build-name" required maxlength="60" autocomplete="off">
+            <label for="build-loader" data-i18n="loader"></label>
+            <select id="build-loader">
+                <option>Vanilla</option>
+                <option>Fabric</option>
+                <option>Forge</option>
+                <option>NeoForge</option>
+                <option>Quilt</option>
+            </select>
+            <label for="build-version" data-i18n="version"></label>
+            <select id="build-version" required></select>
+            <p class="note" id="version-locked" data-i18n="version_locked" hidden></p>
+            <div class="row" id="retry-row" hidden>
+                <span class="note" data-i18n="versions_error"></span>
+                <button type="button" id="retry" data-i18n="retry"></button>
+            </div>
+            <p class="note" data-local data-i18n="config_note"></p>
+            <button class="primary wide" data-i18n="btn_create" id="submit-build"></button>
+        </form>
+    </dialog>
+    <dialog id="repair-dialog" aria-labelledby="repair-title" aria-describedby="repair-target repair-hint">
+        <button class="exit" data-icon="close" data-label="cancel" autofocus></button>
+        <h2 id="repair-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wrench"/></svg><span data-i18n="repair"></span></h2>
+        <p id="repair-target"></p>
+        <p id="repair-hint" class="note" data-i18n="repair_hint"></p>
+        <button class="primary wide" id="repair-apply" data-icon="wrench" data-i18n="repair_start"></button>
+    </dialog>
+    <dialog id="plan-dialog" aria-labelledby="plan-title">
+        <button class="exit" data-icon="close" data-label="cancel"></button>
+        <h2 id="plan-title" data-i18n="mod_plan"></h2>
+        <p id="plan-target"></p>
+        <div id="plan-results"></div>
+        <section id="plan-optional" hidden>
+            <h3 data-i18n="optional_mods"></h3>
+            <div id="plan-options"></div>
+        </section>
+        <p id="plan-summary" role="status"></p>
+        <progress id="plan-progress" hidden></progress>
+        <button class="primary wide" id="plan-apply" hidden></button>
+    </dialog>
+    <dialog id="fps-dialog" aria-labelledby="fps-title">
+        <button class="exit" data-icon="close" data-label="cancel"></button>
+        <h2 id="fps-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#gauge"/></svg><span data-i18n="fps"></span></h2>
+        <p id="fps-target"></p>
+        <div id="fps-results"></div>
+        <p id="fps-summary" role="status"></p>
+        <button class="primary wide" id="fps-apply" hidden></button>
+    </dialog>
+    <aside id="activity" role="status" hidden>
+        <div><b id="activity-name"></b><span id="activity-status"></span></div>
+        <progress id="activity-progress"></progress>
+    </aside>
+    <div id="toast-wrap" role="status"></div>
+</body>
+</html>

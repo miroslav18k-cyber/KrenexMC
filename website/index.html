@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a14">
+  <title>KrenexMC — лаунчер Minecraft для Windows</title>
+  <meta name="description" content="Скачай KrenexMC 1.0 для Windows x64. Создавай сборки Minecraft, устанавливай моды с Modrinth, входи через Ely.by и настраивай игру под себя.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KrenexMC — лаунчер Minecraft для Windows">
+  <meta property="og:description" content="Сборки, моды с Modrinth и авторизация Ely.by в одном лаунчере.">
+  <meta property="og:image" content="assets/portal.webp">
+  <link rel="icon" href="assets/k.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ru" href="?lang=ru">
+  <link rel="alternate" hreflang="en" href="?lang=en">
+  <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"KrenexMC","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10/11 x64","softwareVersion":"1.0","inLanguage":["ru","en"]}
+  </script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <defs>
+      <path id="i-down" d="M12 3V16M6 10 12 16 18 10M3 16V21H21V16"/>
+      <path id="i-globe" d="M12 2a10 10 0 1 0 .01 0ZM12 2C6 8 6 16 12 22 18 16 18 8 12 2M2 12H22"/>
+      <path id="i-arrow" d="M8 5 15 12 8 19"/>
+      <path id="i-menu" d="M3 6H21M3 12H16M3 18H21"/>
+      <path id="i-x" d="M5 5 19 19M19 5 5 19"/>
+      <path id="i-win" d="M2 4H22V17H2ZM12 17V21M7 21H17"/>
+      <path id="i-image" d="M3 4H21V20H3ZM3 17 9 11 13 15 16 12 21 17M15 8H17"/>
+      <path id="i-box" d="M3 7 12 2 21 7V17L12 22 3 17ZM3 7 12 12 21 7M12 12V22M8 4.2 17 9"/>
+      <path id="i-puzzle" d="M3 4H9V3a3 3 0 0 1 6 0V4H20V9H19a3 3 0 0 0 0 6H20V20H15V19a3 3 0 0 0-6 0V20H3V15H4a3 3 0 0 0 0-6H3Z"/>
+      <path id="i-shield" d="M12 2 21 6 20 15 16 19 12 22 8 19 4 15 3 6ZM8 11 11 14 16 9"/>
+      <path id="i-bolt" d="M14 2 4 13H11L10 22 20 9H13Z"/>
+      <path id="i-expand" d="M4 9V4H9M15 4H20V9M4 15V20H9M15 20H20V15"/>
+      <path id="i-external" d="M9 4H4V20H20V15M13 3H21V11M21 3 11 13"/>
+      <path id="i-plus" d="M12 3V21M3 12H21"/>
+      <path id="i-scroll" d="M12 21V4M5 11 12 4 19 11"/>
+    </defs>
+  </svg>
+  <a class="skip" href="#home" data-t="skip">Перейти к содержанию</a>
+  <header id="header">
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="KrenexMC"><img src="assets/k.svg" width="36" height="36" alt="">KrenexMC</a>
+      <nav id="navigation" aria-label="Навигация" data-label="navigation">
+        <a href="#home" aria-current="location" data-t="home">Главная</a>
+        <a href="#features" data-t="features">Возможности</a>
+        <a href="#downloads" data-t="downloads">Загрузки</a>
+        <a href="#news" data-t="news">Новости</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="actions">
+        <div class="language">
+          <button type="button" class="language-toggle" aria-label="Выбрать язык" data-label="language" aria-controls="languages" aria-expanded="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg><span id="current-language">RU</span>
+            <svg class="icon caret" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+          <div class="lang-menu" id="languages" hidden>
+            <button type="button" lang="ru" aria-pressed="true">Русский</button>
+            <button type="button" lang="en" aria-pressed="false">English</button>
+          </div>
+        </div>
+        <a class="btn primary top-download" href="#downloads"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg><span data-t="download">Скачать</span></a>
+        <button type="button" class="burger" aria-controls="navigation" aria-expanded="false" aria-label="Меню" data-label="menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-labelledby="headline">
+      <picture class="panorama">
+        <source media="(max-width: 760px)" srcset="assets/portal-sm.webp">
+        <img src="assets/portal.webp" alt="" width="1860" height="845" fetchpriority="high">
+      </picture>
+      <div class="wrap">
+        <div class="intro">
+          <a class="version" href="#downloads"><span class="dot"></span><span data-t="version">Версия 1.0</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <h1 id="headline">Krenex<span>MC</span></h1>
+          <p data-t="intro">Независимый лаунчер для Minecraft. Создавай сборки, устанавливай моды и настраивай игру под себя.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="downloads/KrenexMC-Setup.exe" download>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg><span data-t="windows">Скачать для Windows</span>
+            </a>
+            <button type="button" class="btn glass" id="screens">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg><span data-t="screens">Скриншоты</span>
+            </button>
+          </div>
+          <div class="file-meta"><span>Windows x64</span><span>EXE</span><span data-t="size">6,4 МБ</span></div>
+          <p class="notice" data-t="independent">KrenexMC — неофициальный проект Krenex Team для Minecraft. Он не связан с Mojang или Microsoft и не одобрен ими.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="wrap section features" aria-labelledby="features-title">
+      <div class="feature-copy">
+        <h2 id="features-title" data-t="features">Возможности</h2>
+        <div class="feature">
+          <div class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-box"/></svg></div>
+          <div><h3 data-t="builds">Управление сборками</h3><p data-t="buildsCopy">Создавай отдельные сборки с Vanilla, Fabric, Forge, NeoForge или Quilt. У каждой свои миры и моды.</p></div>
+        </div>
+        <div class="feature">
+          <div class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-puzzle"/></svg></div>
+          <div><h3 data-t="mods">Modrinth и CurseForge</h3><p data-t="modsCopy">Подбери моды под свою сборку и проверь зависимости до установки. Для CurseForge нужен ключ API.</p></div>
+        </div>
+        <div class="feature">
+          <div class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></div>
+          <div><h3 data-t="accounts">Вход через Ely.by</h3><p data-t="accountsCopy">Добавляй аккаунты Ely.by и офлайн-профили. Переключайся между ними перед запуском.</p></div>
+        </div>
+        <div class="feature">
+          <div class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg></div>
+          <div><h3 data-t="appearance">Персонализация</h3><p data-t="appearanceCopy">Выбирай русский или английский язык, меняй фон или загружай своё изображение.</p></div>
+        </div>
+      </div>
+      <figure class="showcase">
+        <button class="frame" type="button" aria-label="Увеличить скриншот" data-label="expand">
+          <img id="preview" src="assets/home.webp" width="1200" height="752" alt="Главный экран KrenexMC" loading="lazy" decoding="async">
+          <span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-expand"/></svg></span>
+        </button>
+        <figcaption class="slide-controls">
+          <span class="caption" aria-live="polite">Главный экран</span>
+          <div class="dots"></div>
+          <button class="round prev" type="button" data-label="prev" aria-label="Предыдущий скриншот"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="round next" type="button" data-label="next" aria-label="Следующий скриншот"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="downloads" class="wrap section" aria-labelledby="downloads-title">
+      <h2 id="downloads-title" data-t="downloads">Загрузки</h2>
+      <div class="download-panel">
+        <div class="download-copy">
+          <h3>KrenexMC <span>1.0</span></h3>
+          <p class="file-meta"><span>Windows x64</span><span>EXE</span><span data-t="size">6,4 МБ</span></p>
+          <a class="btn primary" href="downloads/KrenexMC-Setup.exe" download>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg><span data-t="archive">Скачать установщик</span>
+          </a>
+          <p class="checksum">SHA-256 <code id="archive-hash">2231c03bdf9d8a9906f0f4835b8e461913c3ba01e99baed0871355720ab5d9b6</code></p>
+        </div>
+        <div class="requirements">
+          <h3 data-t="requirements">Системные требования</h3>
+          <dl>
+            <div><dt data-t="system">Система</dt><dd data-t="systemCopy">Windows 10 (1809 или новее) или Windows 11, x64</dd></div>
+            <div><dt data-t="runtime">Компоненты</dt><dd>Microsoft Edge WebView2 Runtime</dd></div>
+            <div><dt data-t="storage">Место на диске</dt><dd data-t="storageCopy">13 МБ для установки. Дополнительно потребуется место для кэша, Java, игры и модов.</dd></div>
+            <div><dt data-t="internet">Интернет</dt><dd data-t="internetCopy">Для загрузки игры, модов и входа через Ely.by</dd></div>
+          </dl>
+          <p data-t="hardware">Требования к памяти и видеокарте зависят от версии Minecraft и выбранных модов.</p>
+        </div>
+      </div>
+      <details class="history">
+        <summary><span data-t="history">История версий</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer">
+          <strong>1.0</strong>
+          <p data-t="historyCopy">Установщик с восстановлением, управление сборками и аккаунтами, установка Java, выбор памяти, два каталога модов и подбор «Максимальный FPS». Интерфейс доступен на русском и английском языках.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="news" class="wrap section" aria-labelledby="news-title">
+      <h2 id="news-title" data-t="news">Новости</h2>
+      <div class="news-grid">
+        <article>
+          <img loading="lazy" src="assets/dawn.webp" width="700" height="467" alt="">
+          <div class="story">
+            <small data-t="update">Новая функция</small>
+            <h3 data-t="fpsTitle">«Максимальный FPS»</h3>
+            <p data-t="fpsNews">В «Моих сборках» и «Модах» появился подбор оптимизаций. Сначала проверь список, затем установи недостающие моды.</p>
+          </div>
+        </article>
+        <article>
+          <img loading="lazy" src="assets/night.webp" width="700" height="467" alt="">
+          <div class="story">
+            <small data-t="interface">Интерфейс</small>
+            <h3 data-t="themesTitle">Три фона и свой пейзаж</h3>
+            <p data-t="themesNews">Новый главный экран запоминает выбранный фон. Переключай пейзажи стрелками или открой «Оформление», чтобы выбрать свой файл.</p>
+          </div>
+        </article>
+        <article>
+          <img loading="lazy" src="assets/hero.webp" width="700" height="467" alt="">
+          <div class="story">
+            <small data-t="status">Версия для Windows</small>
+            <h3 data-t="releaseTitle">Релиз 1.0</h3>
+          <p data-t="releaseNews">В KrenexMC 1.0 появилась новая панель окна. Приложение проверяет загрузки и сохраняет папку сборки, даже если убрать её из списка.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap section faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-t="questions">Частые вопросы</h2>
+      <div class="questions">
+        <details>
+          <summary><span data-t="qInstall">Как установить KrenexMC?</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="answer">
+            <ol>
+              <li data-t="step1">Скачай и запусти KrenexMC-Setup.exe. Выбери язык, папку и ярлыки.</li>
+              <li data-t="step2">Дождись проверки системы, нажми «Установить» и запусти KrenexMC. Для восстановления запусти установщик повторно.</li>
+              <li data-t="step3">Добавь аккаунт, нажми «Создать сборку» и выбери версию Minecraft и загрузчик. Нажми «Играть» для первого запуска.</li>
+            </ol>
+          </div>
+        </details>
+        <details>
+          <summary><span data-t="qJava">Нужно ли устанавливать Java отдельно?</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="answer"><p data-t="aJava">KrenexMC подбирает и загружает Java под версию игры при установке. Чтобы сделать это заранее, открой «Настройки», выбери сборку в разделе Java и нажми «Установить Java».</p></div>
+        </details>
+        <details>
+          <summary><span data-t="qMods">Как установить моды?</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="answer"><p data-t="aMods">Создай сборку с Fabric, Forge, NeoForge или Quilt. На вкладке «Моды» выбери сборку и каталог. Для CurseForge нужен API-ключ в диспетчере учётных данных Windows. Нажми значок загрузки у мода, проверь список зависимостей, отметь дополнительные и подтверди установку.</p></div>
+        </details>
+        <details>
+          <summary><span data-t="qStart">Что делать, если лаунчер не открывается?</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="answer"><p data-t="aStart">Проверь разрядность и версию Windows. После закрытия KrenexMC повторно запусти установщик для восстановления. Если окно пустое, проверь наличие Microsoft Edge WebView2 Runtime.</p>
+            <a class="text-link" href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/" target="_blank" rel="noopener noreferrer">Microsoft Edge WebView2 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+        </details>
+        <details>
+          <summary><span data-t="qCrash">Почему игра вылетает при запуске?</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="answer"><p data-t="aCrash">В «Моих сборках» нажми «Починить сборку» рядом с нужной версией, затем «Начать восстановление». Понадобится интернет. Миры, моды и настройки сохранятся. Если вылеты начались после добавления мода, проверь его версию и зависимости. Подробности смотри в minecraft.log в разделе «Настройки → Журналы».</p></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#home" aria-label="KrenexMC"><img src="assets/k.svg" width="30" height="30" alt="">KrenexMC</a>
+      <p><span data-t="independent">KrenexMC — неофициальный проект Krenex Team для Minecraft. Он не связан с Mojang или Microsoft и не одобрен ими.</span> · <a class="text-link" href="LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT</a><br>
+        <span data-t="contactTeam">Связаться с Krenex Team</span> · <a class="text-link" href="mailto:krenexix@proton.me">krenexix@proton.me</a></p>
+      <a class="round" href="#home" aria-label="Наверх" data-label="back"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scroll"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="gallery" aria-labelledby="gallery-caption">
+    <button type="button" class="round close" aria-label="Закрыть" data-label="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <img id="full-shot" alt="" width="1200" height="752" loading="lazy">
+    <div class="slide-controls">
+      <span class="caption" id="gallery-caption" aria-live="polite"></span>
+      <div class="dots"></div>
+      <button class="round prev" type="button" data-label="prev" aria-label="Предыдущий скриншот"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="round next" type="button" data-label="next" aria-label="Следующий скриншот"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
